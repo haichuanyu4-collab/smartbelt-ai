@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartBelt AI | Intelligent Conveyor Maintenance</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #121a2b;
+      --card: #182235;
+      --text: #e8eefc;
+      --muted: #a9b5d1;
+      --line: rgba(255,255,255,0.1);
+      --accent: #4da3ff;
+      --accent-2: #78e0c4;
+      --white: #ffffff;
+      --shadow: 0 20px 40px rgba(0,0,0,0.25);
+      --radius: 20px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(77,163,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(120,224,196,0.12), transparent 25%),
+        linear-gradient(180deg, #09101d 0%, #0d1526 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6fb8ff);
+      color: #08101d;
+      box-shadow: 0 10px 24px rgba(77,163,255,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(77,163,255,0.45);
+    }
+
+    .btn-secondary {
+      border-color: rgba(255,255,255,0.16);
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(77,163,255,0.12);
+      border: 1px solid rgba(77,163,255,0.25);
+      color: #cfe4ff;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 12px var(--accent-2);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(9,16,29,0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07101d;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(77,163,255,0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .hero {
+      padding: 84px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.3rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .metric {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .panel-body {
+      padding: 22px;
+    }
+
+    .dashboard-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .dashboard-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .dashboard-title h3 {
+      font-size: 18px;
+    }
+
+    .status-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(120,224,196,0.12);
+      color: #c8fff1;
+      border: 1px solid rgba(120,224,196,0.25);
+    }
+
+    .chart {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 130px;
+      margin-top: 14px;
+    }
+
+    .bar {
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, var(--accent-2), var(--accent));
+      opacity: 0.95;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini-box small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mini-box strong {
+      font-size: 22px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .problem-grid,
+    .features-grid,
+    .benefits-grid,
+    .steps-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .problem-grid,
+    .features-grid,
+    .benefits-grid,
+    .steps-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(77,163,255,0.18), rgba(120,224,196,0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 14px;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .check-item .tick {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05101d;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quote {
+      font-size: 22px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .quote-author {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta-section {
+      padding-bottom: 90px;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      padding: 34px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(77,163,255,0.16), rgba(120,224,196,0.08));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      align-items: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 620px;
+    }
+
+    .survey-card {
+      background: rgba(8,15,27,0.58);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .survey-card h3 {
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .survey-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .survey-note-cn {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #d7deef;
+      opacity: 0.85;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .problem-grid,
+      .features-grid,
+      .benefits-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .container {
+        width: min(94%, var(--max));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">SB</span>
+        <span>SmartBelt AI</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#features">Features</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#survey">Survey</a>
+      </nav>
+
+      <a href="#survey" class="btn btn-primary">Take Survey</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="tag">AI-powered smart operation and maintenance for belt conveyors</div>
+          <h1>Predict conveyor failures before they interrupt operations.</h1>
+          <p class="lead">
+            SmartBelt AI is an intelligent maintenance platform that supports real-time monitoring,
+            predictive alerts, digital inspection, and data-driven decision-making for conveyor systems.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#survey" class="btn btn-primary">Take Survey</a>
+            <a href="#solution" class="btn btn-secondary">Explore the System</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>95%+</strong>
+              <span>Fault detection accuracy target</span>
+            </div>
+            <div class="metric">
+              <strong>15 min</strong>
+              <span>Average response time goal</span>
+            </div>
+            <div class="metric">
+              <strong>40%</strong>
+              <span>Potential annual downtime reduction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal">
+          <div class="panel-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="panel-body">
+            <div class="dashboard-card">
+              <div class="dashboard-title">
+                <h3>Equipment Health Dashboard</h3>
+                <span class="status-pill">Monitoring Active</span>
+              </div>
+              <p style="color: var(--muted); font-size: 14px;">
+                The system combines acoustic sensing, temperature monitoring, and AI vision
+                to identify abnormal conveyor conditions before failure occurs.
+              </p>
+              <div class="chart" aria-label="Illustrative equipment performance chart">
+                <div class="bar" style="height: 36%;"></div>
+                <div class="bar" style="height: 42%;"></div>
+                <div class="bar" style="height: 50%;"></div>
+                <div class="bar" style="height: 48%;"></div>
+                <div class="bar" style="height: 63%;"></div>
+                <div class="bar" style="height: 75%;"></div>
+                <div class="bar" style="height: 68%;"></div>
+                <div class="bar" style="height: 84%;"></div>
+                <div class="bar" style="height: 61%;"></div>
+                <div class="bar" style="height: 72%;"></div>
+              </div>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-box">
+                <small>Monitoring coverage</small>
+                <strong>24/7</strong>
+              </div>
+              <div class="mini-box">
+                <small>Warning capability</small>
+                <strong>30 days</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Traditional maintenance is often too slow, too reactive, and too costly.</h2>
+          <p>
+            Conveyor systems are still commonly managed through delayed manual inspection,
+            reactive fault repair, and fragmented operational records. These issues increase risk,
+            reduce efficiency, and weaken decision quality.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <div class="card reveal">
+            <div class="icon">⏱</div>
+            <h3>Delayed fault detection</h3>
+            <p>
+              Manual inspection may identify problems too late, allowing minor abnormalities
+              to develop into major failures.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">🔧</div>
+            <h3>Reactive maintenance</h3>
+            <p>
+              Traditional systems often focus on repair after failure rather than early warning
+              and predictive intervention.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">💸</div>
+            <h3>High operational cost</h3>
+            <p>
+              Unplanned downtime, spare parts mismanagement, and inefficient response processes
+              can create significant financial loss.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution">
+      <div class="container split">
+        <div class="card reveal">
+          <div class="section-head" style="margin-bottom: 20px;">
+            <h2>An integrated digital maintenance solution.</h2>
+            <p>
+              SmartBelt AI combines intelligent sensing, digital workflow management,
+              and predictive analytics to improve reliability, visibility, and maintenance efficiency.
+            </p>
+          </div>
+          <div class="checklist">
+            <div class="check-item">
+              <div class="tick">✓</div>
+              <div>
+                <strong>Multi-dimensional sensing</strong>
+                <p style="color: var(--muted); margin-top: 4px;">Acoustic fibre sensing, thermal monitoring, and AI vision support full-line condition awareness.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="tick">✓</div>
+              <div>
+                <strong>Digital maintenance workflow</strong>
+                <p style="color: var(--muted); margin-top: 4px;">Inspection records, spare parts information, and fault handling are managed through a digital platform.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="tick">✓</div>
+              <div>
+                <strong>Predictive decision support</strong>
+                <p style="color: var(--muted); margin-top: 4px;">Historical and live data help teams move from reactive repair to proactive maintenance planning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🧠</div>
+          <h3 style="font-size: 26px; margin-bottom: 14px;">How the system works</h3>
+          <p style="margin-bottom: 18px; color: var(--muted);">
+            SmartBelt AI collects live equipment signals, analyses them through intelligent models,
+            and supports faster, more accurate operational decisions.
+          </p>
+          <div class="checklist">
+            <div class="check-item">
+              <div class="tick">1</div>
+              <div>
+                <strong>Sense</strong>
+                <p style="color: var(--muted); margin-top: 4px;">Collect sound, heat, and image data from critical conveyor components.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="tick">2</div>
+              <div>
+                <strong>Analyse</strong>
+                <p style="color: var(--muted); margin-top: 4px;">Use AI-based models to identify abnormal patterns and potential fault signals.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="tick">3</div>
+              <div>
+                <strong>Respond</strong>
+                <p style="color: var(--muted); margin-top: 4px;">Trigger alerts, support inspections, and improve maintenance response speed.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Core features of SmartBelt AI</h2>
+          <p>
+            The platform is designed to improve monitoring accuracy, digital coordination,
+            and predictive maintenance capability across conveyor operations.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="card reveal">
+            <div class="icon">🔊</div>
+            <h3>Distributed acoustic sensing</h3>
+            <p>
+              Detect vibration-related abnormalities such as roller wear, bearing faults,
+              slippage, and structural looseness.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">🌡</div>
+            <h3>Temperature monitoring</h3>
+            <p>
+              Identify thermal anomalies in rollers, motors, and other key components
+              with continuous temperature tracking.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">👁</div>
+            <h3>AI vision inspection</h3>
+            <p>
+              Monitor belt deviation, tearing, blockage, foreign objects, and safety-related events
+              through intelligent visual recognition.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Operational workflow improvement</h2>
+          <p>
+            The system is not only about fault detection. It also supports digital inspection,
+            spare parts management, and closed-loop maintenance execution.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card reveal">
+            <div class="icon">1</div>
+            <h3>Digital inspection</h3>
+            <p>
+              Inspection tasks can be tracked through mobile tools with data entry,
+              photo evidence, and real-time reporting.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">2</div>
+            <h3>Smart work order handling</h3>
+            <p>
+              Fault reports can support faster assignment, maintenance tracking,
+              and transparent execution records.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">3</div>
+            <h3>Data-based planning</h3>
+            <p>
+              Performance data and fault history can inform preventive maintenance
+              and operational optimisation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Why this matters</h2>
+          <p>
+            SmartBelt AI is designed to create measurable business value through better uptime,
+            safer environments, and more informed maintenance decisions.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="card reveal">
+            <div class="icon">📉</div>
+            <h3>Reduced downtime</h3>
+            <p>
+              Earlier warning and faster response can reduce annual shutdown time
+              and improve continuity.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">⚙️</div>
+            <h3>Higher efficiency</h3>
+            <p>
+              Maintenance teams can work with better visibility, better coordination,
+              and more effective resource use.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="icon">🛡</div>
+            <h3>Improved safety</h3>
+            <p>
+              AI-based monitoring can reduce risky manual inspection and improve early identification
+              of hazardous situations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split">
+        <div class="card reveal">
+          <div class="icon">💬</div>
+          <p class="quote">
+            “The strongest value of SmartBelt AI is not just automation, but earlier visibility,
+            faster response, and better maintenance decisions.”
+          </p>
+          <p class="quote-author">— Concept positioning statement</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🎯</div>
+          <h3 style="font-size: 26px; margin-bottom: 12px;">Built for concept testing and digital marketing research</h3>
+          <p style="color: var(--muted);">
+            This page presents the proposed system clearly for user evaluation and survey-based feedback collection.
+            It supports market validation, feature preference testing, and adoption intention analysis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="survey">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <h2>Evaluate SmartBelt AI</h2>
+            <p>
+              Please take a short survey to share your views on intelligent conveyor monitoring,
+              predictive maintenance, and digital operation systems.
+            </p>
+          </div>
+
+          <div class="survey-card">
+            <h3>Take the Survey</h3>
+            <p>
+              Your feedback will help evaluate the market potential, feature value,
+              and adoption intention of SmartBelt AI.
+            </p>
+
+            <a
+              href="https://forms.office.com/e/u5ZWE4gqyn?origin=lprLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Open Survey Form
+            </a>
+
+            <div class="survey-note-cn">
+              （点击按钮跳转问卷页面，填写后可帮助我们完成课程研究，谢谢）
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 SmartBelt AI. All rights reserved.</div>
+      <div>Concept landing page for market research and digital marketing analysis.</div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
